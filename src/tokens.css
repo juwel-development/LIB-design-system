@@ -22,6 +22,8 @@
   --color-scrim: rgb(15 23 42 / 0.5);
   --color-meter-fill: #0f172a;
   --color-meter-track: #e2e8f0;
+  --color-rating-fill: #0f172a;
+  --color-rating-track: #808fa3;
   --color-primary: #7c3aed;
   --color-primary-hover: #6d28d9;
   --color-primary-foreground: #f8fafc;
@@ -53,6 +55,8 @@
   --color-scrim: rgb(0 0 0 / 0.6);
   --color-meter-fill: #f8fafc;
   --color-meter-track: #334155;
+  --color-rating-fill: #f8fafc;
+  --color-rating-track: #5b6a80;
   --color-primary: #8b5cf6;
   --color-primary-hover: #a78bfa;
   --color-primary-foreground: #020617;
@@ -84,6 +88,8 @@
   --color-scrim: var(--color-scrim);
   --color-meter-fill: var(--color-meter-fill);
   --color-meter-track: var(--color-meter-track);
+  --color-rating-fill: var(--color-rating-fill);
+  --color-rating-track: var(--color-rating-track);
   --color-primary: var(--color-primary);
   --color-primary-hover: var(--color-primary-hover);
   --color-primary-foreground: var(--color-primary-foreground);
@@ -384,7 +390,12 @@
   --meter-track-thickness: 0.5rem;
 }
 
-/* The scrim's blur is not a colour either, and sits in :root beside the meter track. */
+/* The rating star's size is not a colour either, and sits in :root beside the meter track. */
+:root {
+  --rating-star-size: 1.25rem;
+}
+
+/* The scrim's blur is not a colour either, and sits in :root beside the rating star. */
 :root {
   --scrim-blur: 0;
 }

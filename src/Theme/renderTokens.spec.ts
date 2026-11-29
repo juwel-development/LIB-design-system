@@ -738,6 +738,39 @@ describe('renderTokens meter track contract', () => {
   });
 });
 
+describe('renderTokens rating contract (#185)', () => {
+  const renders = [renderTokens, renderLightTokens, renderDarkTokens];
+
+  it('emits the star size in every stylesheet as a positive rem length, so a Rating does not follow the surrounding font size', () => {
+    for (const render of renders) {
+      const size = render().match(/--rating-star-size: ([\d.]+)rem;/)?.[1];
+      expect(Number.parseFloat(size ?? '0')).toBeGreaterThan(0);
+    }
+  });
+
+  it('keeps the star size in :root, out of every @theme block and the colour map, since it is not a colour', () => {
+    const css = renderTokens();
+    for (const block of css.matchAll(/@theme(?: inline)? \{([^}]*)\}/g)) {
+      expect(block[1]).not.toContain('--rating-star-size');
+    }
+  });
+
+  it('declares both rating colour roles and maps them onto Tailwind colours in every stylesheet, so a palette without them inherits the defaults', () => {
+    for (const render of renders) {
+      const css = render();
+      const themeInline = css.match(/@theme inline \{([^}]*)\}/)?.[1] ?? '';
+      expect(css).toMatch(/--color-rating-fill: #[0-9a-f]{6};/);
+      expect(css).toMatch(/--color-rating-track: #[0-9a-f]{6};/);
+      expect(themeInline).toContain(
+        '--color-rating-fill: var(--color-rating-fill);',
+      );
+      expect(themeInline).toContain(
+        '--color-rating-track: var(--color-rating-track);',
+      );
+    }
+  });
+});
+
 describe('renderTokens table column contract', () => {
   it('names the four evidenced column jobs as width roles with positive rem defaults, not a size ladder (#115)', () => {
     const css = renderTokens();

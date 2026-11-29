@@ -399,6 +399,14 @@ const METER_TRACK = `:root {
   --meter-track-thickness: 0.5rem;
 }`;
 
+/* Not a colour: like the meter track it lives in :root only, so a brand re-points the size of every
+   Rating without the component gaining a prop (#185). In rem, deliberately not em: a Rating is the
+   same size wherever it sits. It names one square cell; the star is drawn across four fifths of
+   it, so 1.25rem draws a 1rem star and the row is always five cells wide. Constraint: > 0. */
+const RATING_STAR = `:root {
+  --rating-star-size: 1.25rem;
+}`;
+
 /* The scrim's blur is not a colour: it lives in :root only, so a theme can soften the page behind a
    Dialog without any component prop - Dialog exposes no blur and its modality never depends on the
    treatment. 0 is a genuine no-op default; blur(0) filters nothing. */
@@ -538,7 +546,10 @@ ${SWITCH}
 /* The meter track's thickness is not a colour either, and sits in :root beside the tab blocks. */
 ${METER_TRACK}
 
-/* The scrim's blur is not a colour either, and sits in :root beside the meter track. */
+/* The rating star's size is not a colour either, and sits in :root beside the meter track. */
+${RATING_STAR}
+
+/* The scrim's blur is not a colour either, and sits in :root beside the rating star. */
 ${SCRIM_BLUR}
 
 /* The floating elevation is not a colour either, and sits in :root at the end of the non-colour blocks. */

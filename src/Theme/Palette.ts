@@ -72,6 +72,20 @@ export type PaletteTokens = {
    *  shipped value matches `border`. See docs/adr/0010-meter-depletion-is-a-treatment.md. */
   meterTrack: string;
 
+  /** The colour of a Rating's filled share, drawn on its own star shapes, with no judgment of
+   *  whether the amount is good. Constraint (WCAG 2.2 SC 1.4.11): at least 3:1 against
+   *  `ratingTrack` in the same theme, since the colour step is the only thing telling the share
+   *  apart. A distinct role even while its shipped value matches `meterFill`. Optional so a palette
+   *  object written before #185 keeps compiling: the stylesheet declares `--color-rating-fill`,
+   *  and a theme that omits the role inherits that default. */
+  ratingFill?: string;
+  /** The colour of the unfilled share of a Rating's five stars, drawn as solid shapes with no
+   *  outline. Unlike `meterTrack` it carries a floor of its own, because nothing else identifies
+   *  the scale. Constraint (WCAG 2.2 SC 1.4.11): at least 3:1 against `surface` in the same theme.
+   *  A distinct role even while its shipped value matches `rule`. Optional for the same reason as
+   *  `ratingFill`: a theme that omits it inherits the shipped `--color-rating-track`. */
+  ratingTrack?: string;
+
   /** The main call-to-action fill. A filled control draws no border, so the fill is the only thing
    *  separating the control from the surface - what `controlBorder` is for an unfilled one.
    *  Constraint (WCAG 2.2 SC 1.4.11): at least 3:1 against `surface` in the same theme,
@@ -191,6 +205,9 @@ export const light: Required<PaletteTokens> = {
   meterFill: '#0f172a',
   meterTrack: '#e2e8f0',
 
+  ratingFill: '#0f172a',
+  ratingTrack: '#808fa3',
+
   primary: '#7c3aed',
   primaryHover: '#6d28d9',
   primaryForeground: '#f8fafc',
@@ -247,6 +264,9 @@ export const dark: Required<PaletteTokens> = {
 
   meterFill: '#f8fafc',
   meterTrack: '#334155',
+
+  ratingFill: '#f8fafc',
+  ratingTrack: '#5b6a80',
 
   primary: '#8b5cf6',
   primaryHover: '#a78bfa',

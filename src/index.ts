@@ -19,6 +19,8 @@ export { Icon } from 'Display/Icon/Icon';
 export { Meter } from 'Display/Meter/Meter';
 export { MeterConfigurationError } from 'Display/Meter/MeterConfigurationError';
 export { Rail } from 'Display/Rail/Rail';
+export { Rating } from 'Display/Rating/Rating';
+export { RatingConfigurationError } from 'Display/Rating/RatingConfigurationError';
 export { Rule } from 'Display/Rule/Rule';
 export type { TableColumnAllocation } from 'Display/Table/Table';
 export { Table } from 'Display/Table/Table';

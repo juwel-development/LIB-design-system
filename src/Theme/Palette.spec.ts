@@ -439,6 +439,30 @@ describe('Palette', () => {
     },
   );
 
+  it.each([
+    ['light', light],
+    ['dark', dark],
+  ] as const)(
+    'keeps the rating track at least 3:1 against the surface in the %s theme, so five solid stars identify the scale (WCAG 2.2 SC 1.4.11, #185)',
+    (_theme, tokens) => {
+      expect(
+        contrastRatio(tokens.ratingTrack, tokens.surface),
+      ).toBeGreaterThanOrEqual(3);
+    },
+  );
+
+  it.each([
+    ['light', light],
+    ['dark', dark],
+  ] as const)(
+    'keeps the rating fill at least 3:1 against the rating track in the %s theme, so the filled share is told apart (WCAG 2.2 SC 1.4.11, #185)',
+    (_theme, tokens) => {
+      expect(
+        contrastRatio(tokens.ratingFill, tokens.ratingTrack),
+      ).toBeGreaterThanOrEqual(3);
+    },
+  );
+
   it('uses plain hex values the stylesheet can consume directly, except where alpha is part of the colour', () => {
     // The scrim is the one role whose alpha belongs to the colour itself: the page beneath must
     // show through the veil, and a solid hex cannot say so. Every other role stays opaque hex.
