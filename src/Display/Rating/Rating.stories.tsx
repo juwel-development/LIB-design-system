@@ -29,15 +29,15 @@ const meta: Meta<typeof Rating> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-interface IMeasuredStar {
+type MeasuredStar = {
   /** The share of the star's own width the fill covers, from 0 to 1. */
   filledShare: number;
   /** How far the fill begins from the star's inline-start edge, in CSS pixels. */
   startOffset: number;
   inlineStart: number;
-}
+};
 
-const measureStars = (rating: HTMLElement): IMeasuredStar[] => {
+const measureStars = (rating: HTMLElement): MeasuredStar[] => {
   const isRightToLeft = getComputedStyle(rating).direction === 'rtl';
   return Array.from(rating.children, (star) => {
     const outline = star.querySelector('path');
