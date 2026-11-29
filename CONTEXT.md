@@ -71,6 +71,16 @@ The colour of a Meter's whole capacity behind its filled share. It makes the sca
 turning it into a boundary or a structural rule.
 _Avoid_: Background, backing, border, rule
 
+**Rating fill**:
+The colour of a Rating's filled share. It plays the part Meter fill plays for a Meter, on the
+Rating's own star shapes, and carries no judgment of whether the amount is good.
+_Avoid_: Star colour, gold, highlight
+
+**Rating track**:
+The colour of the unfilled share of a Rating's five stars. It makes the five-star scale visible as
+solid shapes, with no outline.
+_Avoid_: Empty star, outline, background
+
 ### Typography
 
 **Type role**:
@@ -414,6 +424,12 @@ _Avoid_: Validation range, content rule, permitted range
 A read-only display of one numeric level within a bounded scale, shown as a filled share of a whole.
 It states an amount rather than an operation's completion, and unlike a Slider it cannot be operated.
 _Avoid_: Progress bar, gauge, status bar
+
+**Rating**:
+A read-only display of an amount out of five, shown as five stars filled from inline-start. It is a
+sibling of a Meter on a fixed scale rather than a way of drawing one, and any mapping from a
+product's own scale onto the five stars belongs to the consumer.
+_Avoid_: Star rating, score, stars, review widget
 
 **Depletion treatment**:
 An opt-in reading of a Meter in which approaching the scale's minimum moves evenly from the meter
