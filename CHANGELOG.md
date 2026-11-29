@@ -1,3 +1,10 @@
+# [4.10.0](https://github.com/juwel-development/LIB-design-system/compare/v4.9.0...v4.10.0) (2026-11-29)
+
+
+### Features
+
+* **rating:** add a read-only five-star rating ([#185](https://github.com/juwel-development/LIB-design-system/issues/185)) ([e03b420](https://github.com/juwel-development/LIB-design-system/commit/e03b4206e6561116c754d59e1e53c0613e947f1a))
+
 # [4.9.0](https://github.com/juwel-development/LIB-design-system/compare/v4.8.0...v4.9.0) (2026-11-17)
 
 
